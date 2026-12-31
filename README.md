@@ -1,1 +1,28 @@
-# Kurvenk-nig
+# Kurvenkönig
+
+Ein 3D-Gokart-Rennen fürs Handy, direkt im Browser. Keine Installation, keine Abhängigkeiten: Das ganze Spiel steckt in `index.html`.
+
+**Spielen:** https://jengelhart86-rgb.github.io/Kurvenk-nig/ (sobald GitHub Pages eingeschaltet ist)
+
+## Strecken
+
+- **Sommerring:** schnelle Runde durchs Grüne
+- **Schneepass:** vereiste, rutschige Fahrbahn
+- **Nachtkurs:** nasse Straße, Scheinwerfer und Polarlicht
+- **Imbiss-Irrsinn:** Waffelstraße mit zwei Loopings und drei Sprüngen über Ketchup-Flüsse
+
+## Steuerung
+
+| Aktion | Handy | Tastatur |
+| --- | --- | --- |
+| Lenken | linker Daumen | Pfeiltasten oder A / D |
+| Drift, in der Luft Trick | Drift | Leertaste |
+| Extra einsetzen | runder Knopf | E oder Umschalt |
+| Bremsen | Bremse | Pfeil runter oder S |
+| Pause | Pause-Knopf | P oder Esc |
+
+Gas läuft automatisch. Einen Drift halten, bis die Funken blau oder orange werden, und loslassen gibt Turbo.
+
+## Technik
+
+Eigene WebGL2-Engine in reinem JavaScript. Bestzeiten liegen nur im Browser des jeweiligen Geräts. Ruckelt es, im Menü **Grafik** auf „Flott“ stellen.
