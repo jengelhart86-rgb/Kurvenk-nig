@@ -23,6 +23,10 @@ Ein 3D-Gokart-Rennen fürs Handy, direkt im Browser. Keine Installation, keine A
 
 Gas läuft automatisch. Einen Drift halten, bis die Funken blau oder orange werden, und loslassen gibt Turbo.
 
+## Fahrer und Titel
+
+Beim Öffnen fragt das Spiel, wer fährt. Wer gewinnt, bekommt eine Krone und wird Kurvenking oder Kurvenqueen. Ein Link mit Namen am Ende wählt den Fahrer direkt aus, zum Beispiel `…/Kurvenk-nig/#Stephanie`.
+
 ## Technik
 
 Eigene WebGL2-Engine in reinem JavaScript. Bestzeiten liegen nur im Browser des jeweiligen Geräts. Ruckelt es, im Menü **Grafik** auf „Flott“ stellen.

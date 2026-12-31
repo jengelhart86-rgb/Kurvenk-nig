@@ -38,7 +38,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 .top button{width:44px;height:44px;border-radius:12px;background:#15171dcc;color:#fff;display:grid;place-items:center}
 .top svg{width:22px;height:22px}
 #msg{position:absolute;left:0;right:0;top:26%;text-align:center;font-size:clamp(56px,17vw,110px);pointer-events:none}
-#msg.s{font-size:38px}
+#msg.s{font-size:clamp(28px,8.4vw,44px)}#msg.m{font-size:clamp(40px,12vw,96px);color:var(--y);top:50%!important}
 #speed{position:absolute;left:calc(18px + var(--l));top:calc(130px + var(--t));font-size:30px;pointer-events:none;font-variant-numeric:tabular-nums}
 #speed small{font-size:16px}
 #zone{position:absolute;left:0;bottom:0;width:55%;height:62%;touch-action:none}
@@ -74,13 +74,13 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 .panel{position:absolute;left:0;right:0;bottom:0;background:var(--y);padding:30px calc(16px + var(--r)) calc(16px + var(--b)) calc(16px + var(--l));max-height:100%;overflow-y:auto;opacity:.999}
 .panel::before{content:"";position:absolute;left:0;right:0;top:0;height:16px;background:repeating-conic-gradient(var(--ink) 0 25%,#fff 0 50%) 0 0/16px 16px}
 .panel>*{max-width:560px;margin-inline:auto}
-#title{position:absolute;left:0;right:0;top:calc(56px + var(--t));margin:0;text-align:center;color:#fff;font-size:clamp(50px,15.5vw,92px);text-shadow:0 4px 0 var(--ink);transform:rotate(-3deg);pointer-events:none}
+#title{position:absolute;left:0;right:0;top:calc(16px + var(--t));margin:0;text-align:center;color:#fff;font-size:clamp(50px,15.5vw,92px);text-shadow:0 4px 0 var(--ink);transform:rotate(-3deg);pointer-events:none}
 #tracks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 #tracks button{display:grid;grid-template-columns:52px minmax(0,1fr);gap:0 8px;align-items:center;text-align:left;background:#fff;border-radius:12px;padding:5px;line-height:1.15;border:3px solid transparent;font-size:clamp(14px,4.2vw,16px)}
 #tracks button[aria-pressed=true]{border-color:var(--ink)}
 #tracks svg{display:block;width:52px;height:46px;border-radius:7px}
 #tracks small{display:block;font-size:15px}
-.row{display:flex;align-items:center;gap:10px;margin-top:10px}
+.row{display:flex;align-items:center;gap:10px;margin-top:7px}
 .row>span{flex:0 0 66px}
 .seg{flex:1;display:flex;background:#fff;border-radius:12px;padding:3px}
 .seg button{flex:1;min-height:44px;background:none;border-radius:9px;padding:0 2px;font-size:clamp(14px,4.1vw,18px)}
@@ -92,25 +92,40 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 .alt{background:#fff;color:var(--ink);font-size:21px;min-height:48px;margin-top:8px}
 .how{margin-top:10px;font-size:16px;text-align:center}
 #res h2,#pau h2{font-size:44px;margin-top:0;margin-bottom:8px}
+#who h2{font-size:40px;margin:0 auto 10px}
+#names{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+#names button{min-height:46px;background:#fff;border-radius:11px;border:3px solid transparent;padding:0 2px;font-size:clamp(15px,4.4vw,19px)}
+#names button[aria-pressed=true]{border-color:var(--ink)}
+.own{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:7px;margin-top:9px}
+#own{font:inherit;width:100%;min-height:50px;border:3px solid var(--ink);border-radius:12px;padding:0 12px;background:#fff;color:var(--ink);-webkit-user-select:text;user-select:text}#own::placeholder{color:#5b5f69}
+#drv{flex:1;min-height:50px;background:#fff;border-radius:12px;padding:0 14px;display:flex;justify-content:space-between;align-items:center;gap:10px}#drv u{font-size:16px}
+#res h2{font-size:clamp(30px,9.4vw,44px)}
+.win{display:flex;align-items:center;gap:10px;margin-bottom:8px}#res .win h2{margin:0}
+#crown svg{display:block;width:58px;height:44px;transform-origin:50% 90%;animation:drop .8s cubic-bezier(.3,1.5,.5,1) both,wob 1.8s .9s ease-in-out infinite}
+#resW{display:flex;align-items:center;gap:8px;margin-bottom:8px;font-size:20px}#resW svg{width:34px;height:26px;transform-origin:50% 90%;animation:wob 1.8s ease-in-out infinite}
+@keyframes drop{from{transform:translateY(-120px) rotate(-40deg);opacity:0}}@keyframes wob{0%,100%{transform:rotate(-7deg)}50%{transform:rotate(7deg) scale(1.08)}}
 #list{list-style:none;padding:0;margin-block:0}
 #list li{display:grid;grid-template-columns:30px 18px 1fr auto;gap:10px;align-items:center;padding:6px 10px;font-size:20px;font-variant-numeric:tabular-nums}
 #list li.me{background:var(--ink);color:#fff;border-radius:10px}
 #list b{width:18px;height:18px;border-radius:50%;border:2px solid #fff}
-@media(orientation:landscape) and (max-height:560px){#tracks button{padding:4px}.panel{left:auto;width:min(58%,480px);top:0}.panel::before{right:auto;top:0;bottom:0;width:16px;height:auto}.panel{padding:12px calc(16px + var(--r)) 12px 32px}#title{right:max(58%,calc(100% - 100vw + 480px));font-size:min(6.6vw,60px);top:24px}#tracks svg{height:32px}.how{display:none}.row{margin-top:5px}.seg button{min-height:36px}#cols button{width:38px;height:38px}#menu .go{position:sticky;bottom:0;margin-top:8px;min-height:50px}}
+@media(orientation:landscape) and (max-height:560px){.seg button{min-height:32px!important}#tracks button{padding:4px}.panel{left:auto;width:min(58%,480px);top:0}.panel::before{right:auto;top:0;bottom:0;width:16px;height:auto}.panel{padding:12px calc(16px + var(--r)) 12px 32px}#title{right:max(58%,calc(100% - 100vw + 480px));font-size:min(6.6vw,60px);top:24px}#tracks svg{height:32px}.how{display:none}.row{margin-top:5px}.seg button{min-height:36px}#cols button{width:38px;height:38px}#drv{min-height:38px}#names{grid-template-columns:repeat(4,minmax(0,1fr))}#names button{min-height:38px;font-size:14px}#who .go{position:sticky;bottom:0;min-height:46px;margin-top:8px}#who h2{font-size:28px}#menu .go{position:sticky;bottom:0;margin-top:8px;min-height:50px}}
 @media(min-width:760px) and (min-height:561px){.panel{left:50%;right:auto;width:600px;transform:translateX(-50%);bottom:24px;border-radius:0 0 20px 20px}}
 </style>
 <h1 id="title" class="big">Kurvenkönig</h1>
 <section id="menu" class="panel">
   <div id="tracks"></div>
   <div class="row"><span>Kart</span><div id="cols"></div></div>
+  <div class="row"><span>Fahrer</span><button id="drv"></button></div>
   <div class="row"><span>Gegner</span><div class="seg" id="diff"></div></div>
   <div class="row"><span>Lenkung</span><div class="seg" id="ctl"></div></div>
   <div class="row"><span>Grafik</span><div class="seg" id="gfx"></div></div>
   <button class="go big" id="start">Rennen starten</button>
-  <div class="how">Gas läuft automatisch. Lenken und Drift halten, loslassen gibt Turbo. Drift im Sprung: Trick!</div>
+  <div class="how">Gas läuft automatisch. Drift halten und loslassen gibt Turbo.</div>
 </section>
+<section id="who" class="panel" hidden><h2 class="big">Wer fährt?</h2><div id="names"></div>
+  <div class="own"><input id="own" type="text" maxlength="12" autocomplete="off" autocapitalize="words" placeholder="Anderer Name" aria-label="Anderer Name"><div class="seg" id="ttl"></div></div><button class="go big" id="ownGo">Los geht’s</button></section>
 <section id="pau" class="panel" hidden><h2 class="big">Pause</h2><button class="go big" id="resume">Weiterfahren</button><button class="go alt" id="restart">Neu starten</button><button class="go alt" id="quit">Zum Menü</button></section>
-<section id="res" class="panel" hidden><h2 class="big" id="resT"></h2><ol id="list"></ol><div class="how" id="resB"></div><button class="go big" id="next">Nächste Strecke</button><button class="go alt" id="again">Nochmal fahren</button><button class="go alt" id="quit2">Zum Menü</button></section>
+<section id="res" class="panel" hidden><div class="win"><span id="crown"></span><h2 class="big" id="resT"></h2></div><div id="resW"></div><ol id="list"></ol><div class="how" id="resB"></div><button class="go big" id="next">Nächste Strecke</button><button class="go alt" id="again">Nochmal fahren</button><button class="go alt" id="quit2">Zum Menü</button></section>
 
 <script>
 {
@@ -124,6 +139,9 @@ const W=7, WALL=11.2, VMAX=30, VBOOST=41, VGRASS=14;
 const DIFF=[{n:'Gemütlich',v:.79,a:19,help:.9},{n:'Sportlich',v:.89,a:25,help:.35},{n:'Gnadenlos',v:.98,a:32,help:.1}];
 const COLS=['#d9201a','#1577d6','#ffb400','#19a34a','#f2f2f2','#e0559b'];
 const NAMES=['Paulemann','Markus','Jens','Simone','Stephanie','Polina','Anna','Tobi','Jakob','Alex','Josefa','Eisenreich','Lisa']; // pro Rennen werden fünf ausgelost
+const QUEENS=new Set(['Simone','Stephanie','Polina','Anna','Josefa','Lisa']); // alle anderen werden Kurvenking
+const esc=t=>String(t).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const isQ=r=>r==me?!!set.q:QUEENS.has(r.name),title=r=>isQ(r)?'Kurvenqueen':'Kurvenking';
 const TRACKS=[
  {n:'Sommerring',grip:1,hill:4,seed:3,top:'#0f5fd0',hor:'#b4dcf4',g1:'#6dae3c',g2:'#62b035',road:'#50535e',road2:'#4a4d57',c1:'#d9201a',c2:'#ffffff',mt:'#7fb0a8',mt2:'#a9d0cf',sun:[.62,.5,.42],sc:[.85,.8,.68],amb:[.42,.47,.55],tree:'mix',
   p:[[0,0],[60,0],[120,-5],[165,30],[150,82],[100,98],[82,140],[110,178],[80,215],[20,200],[-22,150],[-72,130],[-112,90],[-97,35],[-50,3]]},
@@ -135,7 +153,7 @@ const TRACKS=[
   loops:[{p:[125,0],R:11,d:1},{p:[150,225],R:14,d:-1}],jumps:[{p:[165,122],gap:16,h:3.4},{p:[150,335],gap:22,h:4},{p:[-128,235],gap:14,h:3}],
   p:[[0,0],[60,0],[120,0],[180,0],[240,8],[272,50],[250,108],[190,122],[120,122],[55,122],[2,140],[-8,185],[35,222],[95,225],[150,225],[210,225],[268,240],[290,288],[255,330],[190,335],[120,335],[50,335],[-20,335],[-90,325],[-127,280],[-128,220],[-128,160],[-128,100],[-120,40],[-65,2]]}];
 
-let set={t:0,c:0,d:0,m:0,snd:1,g:0,best:{}};
+let set={t:0,c:0,d:0,m:0,snd:1,g:0,q:0,n:'',best:{},bn:{}};
 try{Object.assign(set,JSON.parse(localStorage.getItem('kart1')||'{}'))}catch(e){}
 const save=()=>{try{localStorage.setItem('kart1',JSON.stringify(set))}catch(e){}};
 
@@ -346,6 +364,11 @@ const kartMesh=(col,no)=>{const m=new Mesh,K=hex('#1b1d23'),c=hex(col),dk=c.map(
 const wheel=new Mesh;wheel.m=7;wheel.lathe([[.17,-.15],[.27,-.17],[.305,-.13],[.312,0],[.305,.13],[.27,.17],[.17,.15]],.22,28,'#17181c');for(const z of[-.08,0,.08])wheel.lathe([[.3125,z-.012],[.3145,z],[.3125,z+.012]],.2,24,'#07080a');
 wheel.m=2;wheel.lathe([[.18,-.15],[.165,-.1],[.15,0],[.165,.1],[.18,.15]],.4,24,'#d8dde5');for(let i=0;i<5;i++){const a=i/5*TAU;for(const z of[-.09,.09])wheel.tube([[Math.cos(a)*.04,Math.sin(a)*.04,z],[Math.cos(a)*.17,Math.sin(a)*.17,z*1.2]],.026,'#e8ebf0',6,2)}wheel.cyl(0,0,-.13,.055,.055,.26,12,'#ffb400','z');wheel.m=7;wheel.lathe([[.205,.168],[.215,.176],[.228,.176],[.235,.166]],.22,28,'#ffcf1a');wheel.lathe([[.205,-.168],[.215,-.176],[.228,-.176],[.235,-.166]],.22,28,'#ffcf1a');wheel.up();
 const karts=COLS.map((c,i)=>kartMesh(c,i+1));
+const crowns=[0,1].map(q=>{const m=new Mesh,n=q?9:6,G='#ffb20c';m.m=1;const top=v=>{const t=Math.abs(((v*n)%1)*2-1);return .16+.24*t**1.5+(q?.13*Math.max(0,Math.cos(v*TAU)):0)};
+  for(const k of[1,.93])m.grid((u,v)=>{const a=v*TAU,h=u*top(v),d=(.31+h*.24)*k;return[Math.cos(a)*d,h,Math.sin(a)*d]},(u,v)=>[0,u*.3,0],4,n*8,G);
+  for(const[y,d]of[[.02,.32],[.12,.345]])m.tube(Array.from({length:25},(_,i)=>[Math.cos(i/24*TAU)*d,y,Math.sin(i/24*TAU)*d]),.024,'#ffd95a',6,48);
+  for(let i=0;i<n;i++){const v=i/n,a=v*TAU,h=top(v),d=.31+h*.24;m.m=1;m.ball(Math.cos(a)*d,h+.03,Math.sin(a)*d,.05,'#ffe27a',1,8);m.m=8;const b=a+Math.PI/n,c=q?['#ff4fa3','#ffffff']:['#e0142a','#1f6bff'];m.ball(Math.cos(b)*.345,.07,Math.sin(b)*.345,.045,c[i&1],1,8)}
+  m.m=q?7:0;m.ball(0,.06,0,.29,q?'#ff8fc4':'#a80f22',q?.5:.95,14);return m.up()});
 const boxM=new Mesh;boxM.m=1;boxM.loft('y',[[-.6,0,0,0,0],[-.6,0,.52,0,.52],[-.5,0,.6,0,.6],[.5,0,.6,0,.6],[.6,0,.52,0,.52],[.6,0,0,0,0]],'#ffc40a',{e:.22,nv:32});for(const[x,z]of[[1.26,.3],[.3,1.26]])boxM.loft('y',[[-.63,0,0,0,0],[-.63,0,x/2-.05,0,z/2-.02],[-.55,0,x/2,0,z/2],[.55,0,x/2,0,z/2],[.63,0,x/2-.05,0,z/2-.02],[.63,0,0,0,0]],'#d9201a',{e:.2,nv:24});for(const s of[-1,1])boxM.tube([[0,.63,0],[s*.2,.95,0],[s*.42,.85,0],[s*.3,.68,0],[0,.64,0]],.07,'#d9201a',8,18);boxM.up();
 const tyreG=(m,r,w,y,ax,col,n=22,q=1)=>{const P=[[r*.58,-w*.8],[r*.86,-w],[r,-w*.7],[r,w*.7],[r*.86,w],[r*.58,w*.8]];m.grid((u,v)=>{const s=cat(P,u),a=v*TAU;return ax=='z'?[Math.cos(a)*s[0],y+Math.sin(a)*s[0],s[1]]:[Math.cos(a)*s[0],y+s[1],Math.sin(a)*s[0]]},(u,v)=>ax=='z'?[Math.cos(v*TAU)*r*.75,y+Math.sin(v*TAU)*r*.75,0]:[Math.cos(v*TAU)*r*.75,y,Math.sin(v*TAU)*r*.75],q?10:5,n,col)};
 const tyreM=new Mesh;tyreM.m=7;tyreG(tyreM,.62,.3,.62,'z','#1a1b20');tyreM.m=2;tyreM.cyl(0,.62,-.2,.36,.36,.4,18,'#ffcf1a','z');tyreM.up();
@@ -481,10 +504,10 @@ const worlds=[],inp={steer:0,drift:0,brake:0,item:0},key={};
 function setup(race){
   T=worlds[set.t]||(worlds[set.t]=makeWorld(makeTrack(TRACKS[set.t])));
   oils=[];tyres=[];parts=[];skids=[];finishN=0;time=0;R=[];
-  const nm=[...NAMES];for(let i=nm.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[nm[i],nm[j]]=[nm[j],nm[i]]}
+  const nm=NAMES.filter(n=>n.toLowerCase()!=(set.n||'').toLowerCase());for(let i=nm.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[nm[i],nm[j]]=[nm[j],nm[i]]}
   const others=COLS.map((_,i)=>i).filter(i=>i!=set.c);
   for(let i=0;i<6;i++){const auto=!race||i<5,s=-7-i*5;
-    R.push({i,auto,name:race&&i==5?'Du':i==5?'':nm[i],col:i==5?set.c:others[i],s,lat:i%2?2.8:-2.8,v:0,yaw:0,mv:0,st:0,boost:0,spin:0,inv:0,item:null,use:0,lane:0,laneT:0,skill:1.02-i*.022,drift:0,ch:0,hop:0,vh:0,fin:0,roll:0,wh:0})}
+    R.push({i,auto,name:race&&i==5?set.n||'Du':i==5?'':nm[i],col:i==5?set.c:others[i],s,lat:i%2?2.8:-2.8,v:0,yaw:0,mv:0,st:0,boost:0,spin:0,inv:0,item:null,use:0,lane:0,laneT:0,skill:1.02-i*.022,drift:0,ch:0,hop:0,vh:0,fin:0,roll:0,wh:0})}
   me=R[5];const o=T.at(me.s);me.x=o.x-Math.sin(o.a)*me.lat;me.z=o.z+Math.cos(o.a)*me.lat;me.yaw=me.mv=camA=o.a;me.idx=Math.floor((((me.s%T.L)+T.L)%T.L)/T.ds);
   R.forEach(r=>{if(r.auto)rail(r,0,0)});rail(me,0,0);
   boxes=[];T.rows.forEach(s=>[-4.8,-1.6,1.6,4.8].forEach(lat=>{const p=T.at(s);boxes.push({s,lat,x:p.x-Math.sin(p.a)*lat,y:p.y,z:p.z+Math.cos(p.a)*lat,off:0})}));
@@ -555,14 +578,16 @@ function flight(r,s0,dt){ // Sprünge und Looping-Einfahrt
 function step(dt){
   if(mode=='count'){const b=Math.ceil(cd);cd-=dt;const n=Math.ceil(cd);if(n!=b){if(n>0&&n<=3){say(n,1);snd('beep')}if(n<=0){mode='race';say('Los!',.9);snd('go')}}}
   const run=mode!='count';if(mode=='race')time+=dt;
-  for(const r of R){if(run){if(r.lp>0)looping(r,dt);else{const s0=r.s;r.auto?robot(r,dt):drive(r,dt);if(T.def.crazy)flight(r,s0,dt)}}r.boost=Math.max(0,r.boost-dt);r.spin=Math.max(0,r.spin-dt);r.inv=Math.max(0,r.inv-dt);
+  for(const r of R){if(run){if(r.lp>0)looping(r,dt);else{const s0=r.s;r.auto?robot(r,dt):drive(r,dt);if(T.def.crazy)flight(r,s0,dt)}}if(r.cr){r.cr+=dt;if(Math.random()<.35)puff(r.x+Math.cos(r.yaw)*-.24,r.y+r.hop+1.8,r.z+Math.sin(r.yaw)*-.24,1,cc('#ffd23a'),{t:.7,s:.13,v:3,u:3,g:3,r:.9});
+      if(r.cr<2.2||r.cr%1.6<dt)for(const c of COLS)if(Math.random()<(r.cr<2.2?.3:1))puff(r.x+Math.cos(r.mv)*2,r.y+3.4,r.z+Math.sin(r.mv)*2,1,cc(c),{t:1.7,s:.16,v:9,u:6,g:5,a:1,r:5,vx:Math.cos(r.mv)*r.v,vz:Math.sin(r.mv)*r.v})}
+    r.boost=Math.max(0,r.boost-dt);r.spin=Math.max(0,r.spin-dt);r.inv=Math.max(0,r.inv-dt);
     r.wh+=r.v*dt/.31;if(r.hop>0||r.vh>0){r.hop+=r.vh*dt;r.vh-=17*dt;if(r.hop<=0){r.hop=0;r.vh=0;if(r.air){r.air=0;puff(r.x,r.y+.1,r.z,8,cc('#f3d9a8'),{t:.5,s:.5,v:5,u:2,grow:1.5,a:.6});if(r.tk>=1){boost(r,1);if(r==me)say('Trick!',.9,1)}else if(r==me){snd('bump');shake=.15}r.tk=0}}}
     r.roll+=((r.drift?-r.drift*.1:-r.st*.05*Math.min(1,r.v/20))-r.roll)*Math.min(1,dt*8);
     if(run&&!(r.lp>0)){
       if(Math.abs(r.lat)<W+1&&r.hop<.5)for(const p of T.pads)if(Math.abs(dmod(r.s,p.s))<3&&Math.abs(r.lat-p.lat)<2.2&&r.boost<.4)boost(r,.9);
       if(mode=='race')for(const b of boxes)if(b.off<=0&&r.hop<2&&Math.abs(dmod(r.s,b.s))<1.7&&Math.abs(r.lat-b.lat)<1.6){b.off=4;puff(b.x,b.y+1,b.z,9,cc('#ffcf1a'),{t:.5,s:.3,v:9,u:6,g:12});if(!r.item&&!r.fin)pickItem(r)}
       for(let i=oils.length;i--;){const q=oils[i];if((q.own!=r||q.t<=0)&&Math.abs(dmod(r.s,q.s))<1.5&&Math.abs(r.lat-q.lat)<1.4&&r.inv<=0&&r.hop<.6){spin(r);oils.splice(i,1)}}
-      if(mode=='race'&&!r.fin&&r.s>=T.laps*T.L){r.fin=time;finishN++;if(r==me)finish()}
+      if(mode=='race'&&!r.fin&&r.s>=T.laps*T.L){r.fin=time;finishN++;if(finishN==1){r.cr=.001;if(r!=me)say(r.name+' ist '+title(r)+'!',2,1)}if(r==me)finish()}
       // Effekte
       const bx=r.x-Math.cos(r.yaw)*1.2,bz=r.z-Math.sin(r.yaw)*1.2,rx=-Math.sin(r.yaw)*.75,rz=Math.cos(r.yaw)*.75;
       if(r.boost>0&&Math.random()<.8)puff(bx,r.y+.45,bz,1,cc(Math.random()<.5?'#ffcf1a':'#ff6a1a'),{t:.28,s:.45,v:1.5,u:1,vx:-Math.cos(r.yaw)*6,vz:-Math.sin(r.yaw)*6});
@@ -603,6 +628,7 @@ function kartsDraw(F,tt,hide){for(const k of R){if(hide&&k!=F&&(k.x-eye[0])**2+(
     const a=k.yaw+(k.drift?k.drift*.24:0)+(k.spin>0?(1.05-k.spin)/1.05*TAU*2:0),y=k.y+k.hop+.02;let M;if(k.F){const{p,f,u,r}=k.F;M=new Float32Array([...f,0,...u,0,...r,0,...p,1])}else M=place(k.x,y,k.z,a,k.pitch||0,k.roll);
     if(k.tk>0&&k.tk<1){const w=k.tk*TAU,c=Math.cos(w),s=Math.sin(w);M=mul(M,new Float32Array([1,0,0,0,0,c,s,0,0,-s,c,0,0,.7-.7*c,-.7*s,1]))}
     karts[k.col].draw(M);k.da=a;k.M=M;
+    if(k.cr){const t=k.cr,f=t<.7?1-(t/.7)**2:Math.abs(Math.sin((t-.7)*5.2))*.13*Math.exp(-(t-.7)*2.6),w=6*Math.exp(-t*1.6)+t*.9,z=1.32+.05*Math.sin(t*4)+.5*clamp(1-t/.7,0,1),c=Math.cos(w)*z,s=Math.sin(w)*z;crowns[isQ(k)?1:0].draw(mul(M,new Float32Array([c,0,s,0,0,z,0,0,-s,0,c,0,-.24,1.6+f*4.5+.03*Math.sin(t*3),0,1])))}
     for(const[wx,wz]of[[.88,.8],[.88,-.8],[-.9,.84],[-.9,-.84]]){const fr=wx>0,b=fr?k.st*.42:0,C=Math.cos(b),S=Math.sin(b);wheel.draw(mul(M,mul(new Float32Array([C,0,S,0,0,1,0,0,-S,0,C,0,wx,.31,wz,1]),rotZ(-k.wh%TAU,fr?.85:1.2))))}}}
 const objs=tt=>{if(mode!='menu')for(const b of boxes)if(b.off<=0)boxM.draw(place(b.x,b.y+1.25+Math.sin(tt*3+b.lat)*.15,b.z,tt*1.6+b.lat,.35,0,.95));
   for(const q of tyres)if(q.x!==undefined)tyreM.draw(mul(place(q.x,q.y+.62,q.z,q.a+Math.sin(tt*9)*.12),mul(rotZ(-tt*30%TAU),new Float32Array([1,0,0,0,0,1,0,0,0,0,1,0,0,-.62,0,1]))));
@@ -611,11 +637,12 @@ const range=(mesh,g,i0,i1)=>{const N=T.N;i0=((i0%N)+N)%N;i1=((i1%N)+N)%N;const f
 function trees(cx,cz,r,fx,fz,back){for(const t of T.trees){let n=0;for(const q of t.l){const dx=q[0]-cx,dz=q[2]-cz,d=dx*dx+dz*dz;if(d>r*r||dx*fx+dz*fz<-back)continue;if(fx||fz){const s=Math.abs(-dx*fz+dz*fx),l=dx*fx+dz*fz;if(s>l*1.6+22)continue}t.a.set(q.slice(0,6),n++*8)}gl.bindBuffer(gl.ARRAY_BUFFER,t.b);gl.bufferData(gl.ARRAY_BUFFER,t.a.subarray(0,n*8),gl.DYNAMIC_DRAW);t.mesh.inst(t.b,0,n)}}
 function pass(P,src,dst,md,add,su){gl.useProgram(P.p);gl.bindFramebuffer(gl.FRAMEBUFFER,dst?dst.f:null);gl.viewport(0,0,dst?dst.w:FB.w,dst?dst.h:FB.h);gl.activeTexture(gl.TEXTURE2);gl.bindTexture(gl.TEXTURE_2D,src.t);gl.uniform1i(P.u.X,2);gl.uniform2f(P.u.sc,1,1);if(P.u.px)gl.uniform2f(P.u.px,1/src.w,1/src.h);if(md!==undefined)gl.uniform1i(P.u.md,md);if(su)gl.uniform2f(P.u.su,su[0],su[1]);if(add){gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE)}else gl.disable(gl.BLEND);gl.drawArrays(gl.TRIANGLES,0,3)}
 function render(dt){
-  size();const D=T.def,K=lookOf(D),kd=D.crazy?3:D.night?2:D.snow?1:0,asp=FB.w/FB.h,port=asp<1,tt=performance.now()/1000,hi=!set.g&&fxOn;let F=mode=='menu'?R[0]:me,dir,back,hgt,look=5,lh=1.1;
+  size();const D=T.def,K=lookOf(D),kd=D.crazy?3:D.night?2:D.snow?1:0,asp=FB.w/FB.h,port=asp<1,tt=performance.now()/1000,hi=!set.g&&fxOn;const rs=mode!='menu'&&!$('res').hidden;let F=mode=='menu'?R[0]:rs&&R.find(r=>r.cr)||me,dir,back,hgt,look=5,lh=1.1;
   if(mode=='menu'){orbit+=dt*.22;dir=F.mv+2.6+Math.sin(orbit)*.6;back=port?6.6:6;hgt=1.7;look=0;lh=port?-1.5:.7}
   else{const want=F.auto&&F.fin?F.mv+Math.PI-.5:F.mv+wrapA(F.yaw-F.mv)*.45;camA+=wrapA(want-camA)*Math.min(1,dt*(F.fin?1.6:6.5));dir=camA;back=port?6.4:5.4;hgt=port?3:2.45;look=F.fin?0:6;lh=F.fin?-.6:port?.35:.85}
+  if(rs){back=port?6:5.6;hgt=2;lh=port?-1.35:.8}
   camF+=((F.boost>0?1:0)-camF)*Math.min(1,dt*5);camR+=((F==me&&F.drift?F.drift*.05:0)+(F==me?F.st*.018:0)-camR)*Math.min(1,dt*4);
-  const sh=shake>0?(Math.random()-.5)*shake*.7:0,Y=F.y+(T.def.crazy?F.hop:0),cam=F.cy=F.F?Y:F.cy===undefined?Y:F.cy+(Y-F.cy)*Math.min(1,dt*12);let sideX=0,sideZ=0;if(mode=='menu'&&!port&&innerHeight<=560){sideX=-Math.sin(dir)*2.4;sideZ=Math.cos(dir)*2.4}
+  const sh=shake>0?(Math.random()-.5)*shake*.7:0,Y=F.y+(T.def.crazy?F.hop:0),cam=F.cy=F.F?Y:F.cy===undefined?Y:F.cy+(Y-F.cy)*Math.min(1,dt*12);let sideX=0,sideZ=0;if((mode=='menu'||rs)&&!port&&innerHeight<=560){sideX=-Math.sin(dir)*2.4;sideZ=Math.cos(dir)*2.4}
   eye=[F.x-Math.cos(dir)*back+sh+sideX,cam+hgt+sh,F.z-Math.sin(dir)*back+sideZ];if(!F.F){const q=T.dist(eye[0],eye[2]);eye[1]=Math.max(eye[1],T.y[q[1]]+1,T.y0[q[1]]+.9)}
   let at=[F.x+Math.cos(dir)*look+sideX,cam+lh,F.z+Math.sin(dir)*look+sideZ],up=[0,1,0];if(F.F&&!F.fin){const q=F.F,h=hgt+1.3*Math.sin(F.lp/F.lq.R/2);eye=q.p.map((v,i)=>v-q.f[i]*back+q.u[i]*h);at=q.p.map((v,i)=>v+q.f[i]*look*.6+q.u[i]*(lh+1.6*Math.sin(F.lp/F.lq.R/2)));up=q.u}
   const f=nrm(at.map((v,i)=>v-eye[i]));let r=nrm(crs(f,up)),u=crs(r,f);{const c=Math.cos(camR),s=Math.sin(camR),r1=r.map((v,i)=>v*c-u[i]*s);u=u.map((v,i)=>v*c+r[i]*s);r=r1}
@@ -658,7 +685,7 @@ function render(dt){
 
 /* ---------- Anzeige ---------- */
 const fmt=t=>{const c=Math.round(t*100);return Math.floor(c/6000)+':'+String(Math.floor(c/100)%60).padStart(2,'0')+','+String(c%100).padStart(2,'0')};
-const say=(t,d,small)=>{const m=$('msg');m.textContent=t;m.className='big'+(small?' s':'');msgT=d};
+const say=(t,d,small)=>{const m=$('msg');m.textContent=t;m.className='big'+(small==2?' m':small?' s':'');msgT=d};
 const ICON={turbo:'<path d="M13 2 4 14h6l-2 8 11-13h-7z" fill="currentColor"/>',oil:'<path d="M12 2c4 6 7 9 7 13a7 7 0 0 1-14 0c0-4 3-7 7-13z" fill="currentColor"/>',tyre:'<circle cx="12" cy="12" r="7.5" fill="none" stroke="currentColor" stroke-width="5"/><circle cx="12" cy="12" r="1.8" fill="currentColor"/>'};
 const hudItem=()=>{const b=$('bItem');b.classList.toggle('full',!!me.item);b.innerHTML=me.item?`<svg viewBox="0 0 24 24">${ICON[me.item]}</svg>`:''};
 let mapB,mapF;function drawMapBase(){const c=mapB=document.createElement('canvas');c.width=c.height=208;const g=c.getContext('2d'),x0=Math.min(...T.x),x1=Math.max(...T.x),z0=Math.min(...T.z),z1=Math.max(...T.z),s=180/Math.max(x1-x0,z1-z0);mapF=(x,z)=>[104+(x-(x0+x1)/2)*s,104+(z-(z0+z1)/2)*s];
@@ -670,13 +697,14 @@ let hp='',hi='',hs='';function hud(){
   $('bDrift').className='pad big'+(inp.drift?' on':'')+(me.ch>1.7?' l2':me.ch>.75?' l1':'');
   const g=$('map').getContext('2d');g.clearRect(0,0,208,208);g.drawImage(mapB,0,0);for(const r of R){const q=mapF(r.x,r.z),m=r==me;g.beginPath();g.arc(q[0],q[1],m?11:7.5,0,TAU);g.fillStyle=COLS[r.col];g.fill();g.lineWidth=m?4:2.5;g.strokeStyle=m?'#fff':'#15171d';g.stroke()}
   const st=clamp(inp.steer,-1,1);$('knob').style.transform=`translateX(${st*34}px)`;const A=$('arrows').children;A[0].className=st<0?'on':'';A[1].className=st>0?'on':''}
-function finish(){me.auto=true;me.lane=0;me.drift=0;me.ch=0;const p=finishN;say(p==1?'Sieg!':'Platz '+p,2.4);snd(p<4?'win':'go');buzz([60,60,120]);
-  const k='t'+set.t,old=set.best[k],rec=!old||me.fin<old;if(rec){set.best[k]=me.fin;save()}
-  const id=R;setTimeout(()=>{if(R!=id||mode!='race')return;show('res');$('hud').hidden=true;$('resT').textContent=p==1?'Gewonnen!':p<4?`Platz ${p}, aufs Podest!`:`Platz ${p}`;
+function finish(){me.auto=true;me.lane=0;me.drift=0;me.ch=0;const p=finishN;say(p==1?title(me)+'!':'Platz '+p,2.4,p==1?2:0);snd(p<4?'win':'go');buzz([60,60,120]);
+  const k='t'+set.t,old=set.best[k],on=(set.bn||{})[k],who=on?' von '+on:'',rec=!old||me.fin<old;if(rec){set.best[k]=me.fin;(set.bn=set.bn||{})[k]=me.name;save()}
+  const id=R;setTimeout(()=>{if(R!=id||mode!='race')return;show('res');$('hud').hidden=true;$('crown').hidden=p!=1;const wi=R.find(r=>r.cr);$('resW').hidden=p==1;$('resW').innerHTML=CROWN+`<span>${title(wi)} ${esc(wi.name)}</span>`;$('resT').textContent=p==1?title(me)+'!':p<4?`Platz ${p}, aufs Podest!`:`Platz ${p}`;
     const list=R.map(r=>({r,t:r.fin||time+(T.laps*T.L-r.s)/24})).sort((a,b)=>a.t-b.t);
-    $('list').innerHTML=list.map(({r,t},i)=>`<li class="${r==me?'me':''}"><span>${i+1}.</span><b style="background:${COLS[r.col]}"></b><span>${r.name}</span><span>${fmt(t)}</span></li>`).join('');
-    $('resB').textContent=rec?(old?'Neue Bestzeit! Vorher '+fmt(old):'Deine erste Bestzeit auf dieser Strecke.'):'Bestzeit: '+fmt(old)},2500)}
-const show=id=>{for(const i of['menu','pau','res'])$(i).hidden=i!=id;$('title').hidden=id!='menu'};
+    $('list').innerHTML=list.map(({r,t},i)=>`<li class="${r==me?'me':''}"><span>${i+1}.</span><b style="background:${COLS[r.col]}"></b><span>${esc(r.name)}</span><span>${fmt(t)}</span></li>`).join('');
+    $('resB').textContent=rec?(old?'Neue Bestzeit! Vorher '+fmt(old)+who:'Erste Bestzeit auf dieser Strecke.'):'Bestzeit: '+fmt(old)+who},2500)}
+const CROWN='<svg viewBox="0 0 48 36" aria-hidden="true"><path d="M4 30 1 9l11 8L24 2l12 15 11-8-3 21z" fill="#fff" stroke="#15171d" stroke-width="3" stroke-linejoin="round"/><path d="M6 30h36v4H6z" fill="#d9201a" stroke="#15171d" stroke-width="2"/><circle cx="24" cy="21" r="3.4" fill="#d9201a"/><circle cx="13" cy="23" r="2.4" fill="#1577d6"/><circle cx="35" cy="23" r="2.4" fill="#1577d6"/></svg>';$('crown').innerHTML=CROWN;
+const show=id=>{for(const i of['menu','pau','res','who'])$(i).hidden=i!=id;$('title').hidden=id!='menu'&&id!='who'};
 
 /* ---------- Ton ---------- */
 let ac,eng,engG,engF,scr,master;
@@ -708,15 +736,23 @@ function menu(){
   $('tracks').innerHTML=TRACKS.map((d,i)=>`<button data-i="${i}" aria-pressed="${i==set.t}">${outl[i]}<span>${d.n}<small>${set.best['t'+i]?fmt(set.best['t'+i]):'Neu'}</small></span></button>`).join('');
   $('cols').innerHTML=COLS.map((c,i)=>`<button data-i="${i}" aria-label="Kartfarbe ${i+1}" aria-pressed="${i==set.c}" style="background:${c}"></button>`).join('');
   $('diff').innerHTML=DIFF.map((d,i)=>`<button data-i="${i}" aria-pressed="${i==set.d}">${d.n}</button>`).join('');
-  $('gfx').innerHTML=['Schön','Flott'].map((d,i)=>`<button data-i="${i}" aria-pressed="${i==set.g}">${d}</button>`).join('');$('ctl').innerHTML=['Wischen','Pfeile'].map((d,i)=>`<button data-i="${i}" aria-pressed="${i==set.m}">${d}</button>`).join('')}
-for(const[id,k]of[['tracks','t'],['cols','c'],['diff','d'],['ctl','m'],['gfx','g']])$(id).onclick=e=>{const b=e.target.closest('button');if(!b)return;set[k]=+b.dataset.i;save();menu();if(k=='t')setup(false);if(k=='c'){setup(false)}if(k=='g'){res=1;fxOn=1}};
+  $('drv').innerHTML=`<span>${esc(set.n||'Du')}</span><u>Ändern</u>`;$('names').innerHTML=NAMES.map(n=>`<button data-n="${n}" aria-pressed="${n==set.n}">${n}</button>`).join('');$('ttl').innerHTML=['King','Queen'].map((d,i)=>`<button data-i="${i}" aria-pressed="${i==set.q}">${d}</button>`).join('');$('gfx').innerHTML=['Schön','Flott'].map((d,i)=>`<button data-i="${i}" aria-pressed="${i==set.g}">${d}</button>`).join('');$('ctl').innerHTML=['Wischen','Pfeile'].map((d,i)=>`<button data-i="${i}" aria-pressed="${i==set.m}">${d}</button>`).join('')}
+for(const[id,k]of[['tracks','t'],['cols','c'],['diff','d'],['ctl','m'],['gfx','g'],['ttl','q']])$(id).onclick=e=>{const b=e.target.closest('button');if(!b)return;set[k]=+b.dataset.i;save();menu();if(k=='t')setup(false);if(k=='c'){setup(false)}if(k=='g'){res=1;fxOn=1}};
 
 /* ---------- Schleife ---------- */
 let last=0,acc=0,slow=0,man=false;
 function frame(n){if(man)return;requestAnimationFrame(frame);const dt=Math.min(.1,(n-last)/1000);last=n;if(!paused){acc+=dt;while(acc>=1/60){step(1/60);acc-=1/60}}
   if(dt>.026&&dt<.09)slow++;else slow=Math.max(0,slow-.5);if(slow>45){slow=0;if(res>.75)res-=.13;else if(fxOn)fxOn=0;else if(res>.5)res-=.12}
   render(paused?0:dt);if(mode!='menu')hud();engine()}
-if(!(set.t in TRACKS))set.t=0;sndIcon();toMenu();requestAnimationFrame(frame);
+/* Wer fährt? Ein Link mit #Stephanie wählt den Namen schon aus */
+const pick=(n,q)=>{set.n=n;set.q=q===undefined?(QUEENS.has(n)?1:0):q;save();document.activeElement&&document.activeElement.blur();show('menu');menu()};
+$('names').onclick=e=>{const b=e.target.closest('button');if(b)pick(b.dataset.n)};
+const own=()=>{const v=$('own').value.trim(),k=NAMES.find(n=>n.toLowerCase()==v.toLowerCase());if(k)pick(k);else if(v)pick(v,set.q);else if(set.n)pick(set.n,NAMES.includes(set.n)?undefined:set.q);else $('own').focus()};
+$('ownGo').onclick=own;$('own').onkeydown=e=>{e.stopPropagation();if(e.key=='Enter')own()};
+$('drv').onclick=()=>{$('own').value=NAMES.includes(set.n)?'':set.n||'';show('who')};
+if(!(set.t in TRACKS))set.t=0;sndIcon();toMenu();
+{let h='';try{h=decodeURIComponent(location.hash.slice(1))}catch(e){}const k=NAMES.find(n=>n.toLowerCase()==h.toLowerCase());if(k)pick(k);else{$('own').value=NAMES.includes(set.n)?'':set.n||'';show('who')}}
+requestAnimationFrame(frame);
 window.kart={stop(){man=true},step,render,hud,begin,toMenu,set,inp,get T(){return T},get R(){return R},get me(){return me},get mode(){return mode},get time(){return time}};
 }
 </script>
