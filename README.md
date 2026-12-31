@@ -27,6 +27,10 @@ Gas läuft automatisch. Einen Drift halten, bis die Funken blau oder orange werd
 
 Beim Öffnen fragt das Spiel, wer fährt. Wer gewinnt, bekommt eine Krone und wird Kurvenking oder Kurvenqueen. Ein Link mit Namen am Ende wählt den Fahrer direkt aus, zum Beispiel `…/Kurvenk-nig/#Stephanie`.
 
+## Zeitfahren und Bestenliste
+
+Im Zeitfahren fährt man allein, gezählt wird die schnellste Runde. Die Lenkhilfe ist für alle gleich. Es gibt keinen Server: Der Knopf „Per WhatsApp teilen“ verschickt einen Link, der alle Zeiten enthält. Wer ihn öffnet, bekommt sie in die eigene Bestenliste übernommen, und die schnellere Zeit zählt.
+
 ## Technik
 
 Eigene WebGL2-Engine in reinem JavaScript. Bestzeiten liegen nur im Browser des jeweiligen Geräts. Ruckelt es, im Menü **Grafik** auf „Flott“ stellen.
