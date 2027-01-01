@@ -4,6 +4,8 @@ Ein 3D-Gokart-Rennen fürs Handy, direkt im Browser. Keine Installation, keine A
 
 **Spielen:** https://jengelhart86-rgb.github.io/Kurvenk-nig/ (sobald GitHub Pages eingeschaltet ist)
 
+**In VR spielen (Meta Quest):** https://jengelhart86-rgb.github.io/Kurvenk-nig/vr/ im Browser der Brille öffnen und „In VR fahren“ wählen.
+
 ## Strecken
 
 - **Sommerring:** schnelle Runde durchs Grüne
@@ -30,6 +32,22 @@ Beim Öffnen fragt das Spiel, wer fährt. Wer gewinnt, bekommt eine Krone und wi
 ## Zeitfahren und Bestenliste
 
 Im Zeitfahren fährt man allein, gezählt wird die schnellste Runde. Die Lenkhilfe ist für alle gleich. Es gibt keinen Server: Der Knopf „Per WhatsApp teilen“ verschickt einen Link, der alle Zeiten enthält. Wer ihn öffnet, bekommt sie in die eigene Bestenliste übernommen, und die schnellere Zeit zählt.
+
+## VR-Fassung
+
+VR ist kein zweites Spiel, sondern ein Modus derselben `index.html`. Strecken, Fahrphysik, Gegner und Bestenliste gibt es nur einmal, jede Änderung gilt deshalb sofort für Handy und Brille. Der Ordner `vr/` leitet nur weiter.
+
+| Aktion | Quest |
+| --- | --- |
+| Lenken | Stick, oder beide Greiftasten halten und wie ein Lenkrad drehen |
+| Drift, in der Luft Trick | Trigger rechts |
+| Extra einsetzen | A oder Trigger links |
+| Bremsen | B |
+| Blick neu ausrichten | X |
+| Cockpit oder von hinten | Y |
+| Menü | Stick drücken |
+
+Mit „Komfort“ verdunkelt sich der Rand in schnellen Kurven, und Loopings sieht man von außen. Ohne Komfort fährt man sie kopfüber mit.
 
 ## Technik
 
