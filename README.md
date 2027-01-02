@@ -12,6 +12,7 @@ Ein 3D-Gokart-Rennen fürs Handy, direkt im Browser. Keine Installation, keine A
 - **Schneepass:** vereiste, rutschige Fahrbahn
 - **Nachtkurs:** nasse Straße, Scheinwerfer und Polarlicht
 - **Imbiss-Irrsinn:** Waffelstraße mit zwei Loopings und drei Sprüngen über Ketchup-Flüsse
+- **Darmstadt:** Runde durch die Innenstadt mit Luisenplatz, Schloss, Marktplatz und Kuppelkirche, dazu Badeenten, Bembel und Kulleraugen. Straßenverlauf nach Kartendaten © OpenStreetMap-Mitwirkende
 
 ## Steuerung
 
